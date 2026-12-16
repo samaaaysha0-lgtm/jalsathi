@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JalSathi — Community Water Problem Reporting &amp; Tracking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Intro Welcome Screen -->
+  <div class="intro-screen" id="introScreen" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="intro-badge">💧 JalSathi Water Portal</div>
+      <h1 id="introTitle">Hi! Welcome to JalSathi</h1>
+      <p>
+        This is a water-related complaint website. You can report water leakage, dirty water supply,
+        water shortages, or damaged public taps here and track your complaint status live.
+      </p>
+      <button type="button" class="btn btn-primary intro-start-btn" id="startBtn">
+        Start →
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="JalSathi Home">
+        <span class="brand-drop" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path
+              d="M16 3C16 3 6 14.3 6 20.8C6 26.32 10.48 30 16 30C21.52 30 26 26.32 26 20.8C26 14.3 16 3 16 3Z"
+              fill="url(#dropGrad)"
+            />
+            <path
+              d="M12.2 20.6C12.2 23.1 14 24.8 16.3 24.8"
+              stroke="#ffffff"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.85"
+            />
+            <defs>
+              <linearGradient id="dropGrad" x1="6" y1="3" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7" />
+                <stop offset="0.55" stop-color="#0d9488" />
+                <stop offset="1" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">JalSathi</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#report">Report a Problem</a>
+        <a href="#track">Track Complaint</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Toggle Dark/Light Mode">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+          <span class="theme-label" id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Live Stats -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="sdg-pill">💧 JalSathi Community Initiative</span>
+          <h1>Every Drop Matters. Every Problem Deserves a Solution.</h1>
+          <p class="hero-lead">
+            JalSathi is a community-driven water issue reporting and tracking platform run by the
+            <strong>JalSathi Team</strong>. Report pipe leaks, contaminated water, shortages, or damaged
+            public taps and receive a tracking ID while alerting our response team in real time.
+          </p>
+          <div class="hero-cta">
+            <a href="#report" class="btn btn-primary">Report a Problem →</a>
+            <a href="#track" class="btn btn-secondary">Track Your Complaint</a>
+          </div>
+
+          <div class="stats-strip" aria-label="Complaint Statistics">
+            <div class="stat-card">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label">Total Reports</span>
+            </div>
+            <div class="stat-card stat-pending">
+              <span class="stat-value" id="statPending">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-card stat-progress">
+              <span class="stat-value" id="statProgress">0</span>
+              <span class="stat-label">In Progress</span>
+            </div>
+            <div class="stat-card stat-resolved">
+              <span class="stat-value" id="statResolved">0</span>
+              <span class="stat-label">Resolved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="wave-card">
+            <svg viewBox="0 0 420 300" class="hero-svg" role="img" aria-label="Clean water and community monitoring illustration">
+              <rect x="0" y="0" width="420" height="300" rx="24" fill="url(#cardBg)" />
+              <path
+                d="M0 195 Q 105 160, 210 195 T 420 195 L 420 300 L 0 300 Z"
+                fill="url(#waterWave1)"
+                opacity="0.85"
+              />
+              <path
+                d="M0 225 Q 115 198, 225 225 T 420 225 L 420 300 L 0 300 Z"
+                fill="url(#waterWave2)"
+              />
+              <circle cx="210" cy="118" r="54" fill="#ffffff" opacity="0.92" />
+              <path
+                d="M210 76 C210 76 176 115 176 138 C176 157.3 191.2 172 210 172 C228.8 172 244 157.3 244 138 C244 115 210 76 210 76 Z"
+                fill="url(#heroDrop)"
+              />
+              <circle cx="195" cy="134" r="6" fill="#ffffff" opacity="0.8" />
+              <rect x="34" y="34" width="142" height="54" rx="14" fill="#ffffff" opacity="0.95" />
+              <circle cx="60" cy="61" r="11" fill="#d1fae5" />
+              <path d="M56 61 L59 64 L65 58" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <text x="80" y="57" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Live Alert Ready</text>
+              <text x="80" y="73" font-family="Inter, sans-serif" font-size="10" fill="#475569">WhatsApp Dispatch</text>
+
+              <rect x="244" y="34" width="142" height="54" rx="14" fill="#ffffff" opacity="0.95" />
+              <circle cx="270" cy="61" r="11" fill="#e0f2fe" />
+              <circle cx="270" cy="61" r="4.5" fill="#0284c7" />
+              <text x="290" y="57" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">ID Tracking</text>
+              <text x="290" y="73" font-family="Inter, sans-serif" font-size="10" fill="#475569">Real-time Status</text>
+
+              <defs>
+                <linearGradient id="cardBg" x1="0" y1="0" x2="420" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#e0f2fe" />
+                  <stop offset="0.55" stop-color="#ccfbf1" />
+                  <stop offset="1" stop-color="#dcfce7" />
+                </linearGradient>
+                <linearGradient id="waterWave1" x1="0" y1="160" x2="420" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284c7" />
+                  <stop offset="1" stop-color="#0d9488" />
+                </linearGradient>
+                <linearGradient id="waterWave2" x1="0" y1="198" x2="420" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0d9488" />
+                  <stop offset="1" stop-color="#10b981" />
+                </linearGradient>
+                <linearGradient id="heroDrop" x1="176" y1="76" x2="244" y2="172" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0284c7" />
+                  <stop offset="1" stop-color="#0d9488" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & How It Works -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How JalSathi Works</span>
+          <h2>Simple Reporting, Transparent Tracking</h2>
+          <p>
+            Organized by the <strong>JalSathi Team</strong> to help neighborhoods flag local water issues
+            quickly and monitor follow-up progress in one place.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card step-card">
+            <div class="step-badge">01</div>
+            <h3>Submit Location &amp; Details</h3>
+            <p>Fill out the problem category, exact landmark, description, date, and optional photo.</p>
+          </article>
+          <article class="card step-card">
+            <div class="step-badge">02</div>
+            <h3>Instant Team Notification</h3>
+            <p>Your report receives a unique Complaint ID and notifies the JalSathi Team immediately.</p>
+          </article>
+          <article class="card step-card">
+            <div class="step-badge">03</div>
+            <h3>Track Status Updates</h3>
+            <p>Use your Complaint ID anytime to check whether the issue is Pending, In Progress, or Resolved.</p>
+          </article>
+        </div>
+
+        <div class="sub-block">
+          <h3>Common Water Issues We Monitor</h3>
+          <div class="problems-grid">
+            <div class="problem-item">
+              <span class="prob-icon">🚰</span>
+              <div>
+                <h4>Water Pipe Leakage</h4>
+                <p>Burst mains, dripping joints, and street-level water loss.</p>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="prob-icon">🧪</span>
+              <div>
+                <h4>Dirty Water Supply</h4>
+                <p>Discolored, muddy, foul-smelling, or unsafe tap water.</p>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="prob-icon">⏳</span>
+              <div>
+                <h4>Water Shortage</h4>
+                <p>Low pressure or delayed supply across residential lanes.</p>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="prob-icon">🔧</span>
+              <div>
+                <h4>Damaged Public Tap</h4>
+                <p>Broken valves, missing handles, or leaking community standposts.</p>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="prob-icon">🌊</span>
+              <div>
+                <h4>Overflowing Water Tanks</h4>
+                <p>Unchecked overhead tank spills wasting treated water.</p>
+              </div>
+            </div>
+            <div class="problem-item">
+              <span class="prob-icon">🌿</span>
+              <div>
+                <h4>Drainage &amp; Sanitation</h4>
+                <p>Stagnant water or clogged channels near water sources.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report a Problem -->
+    <section class="section section-alt" id="report">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Report a Problem</span>
+          <h2>Log a Water Issue</h2>
+          <p>
+            Complete the form below. Submitting generates a unique tracking ID and sends an instant alert
+            to the JalSathi Team.
+          </p>
+        </div>
+
+        <div class="report-layout">
+          <form class="card complaint-form" id="complaintForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="userName">Full Name <span class="req">*</span></label>
+                <input type="text" id="userName" name="userName" placeholder="Enter your full name" required />
+                <small class="error-msg" id="err-userName"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="userEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="userEmail" name="userEmail" placeholder="you@example.com" required />
+                <small class="error-msg" id="err-userEmail"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="userPhone">Phone Number <span class="opt">(optional)</span></label>
+                <input type="tel" id="userPhone" name="userPhone" placeholder="+91 98765 43210" />
+                <small class="error-msg" id="err-userPhone"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Problem Category <span class="req">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="">Select a category</option>
+                  <option value="Water leakage">Water leakage</option>
+                  <option value="Dirty water supply">Dirty water supply</option>
+                  <option value="Water shortage">Water shortage</option>
+                  <option value="Damaged public tap">Damaged public tap</option>
+                  <option value="Drainage problem">Drainage problem</option>
+                  <option value="Other">Other</option>
+                </select>
+                <small class="error-msg" id="err-category"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="location">Location / Landmark <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  placeholder="Street name, ward, or nearby landmark"
+                  required
+                />
+                <small class="error-msg" id="err-location"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="reportDate">Date of Reporting <span class="req">*</span></label>
+                <input type="date" id="reportDate" name="reportDate" required />
+                <small class="error-msg" id="err-reportDate"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Detailed Problem Description <span class="req">*</span></label>
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="Describe severity, when you noticed it, and any helpful context..."
+                required
+              ></textarea>
+              <small class="error-msg" id="err-description"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="photo">Upload a Photo <span class="opt">(optional, up to 750 KB)</span></label>
+              <input type="file" id="photo" name="photo" accept="image/*" />
+              <small class="error-msg" id="err-photo"></small>
+              <div class="photo-preview-wrap" id="photoPreviewWrap" hidden>
+                <img id="photoPreview" alt="Selected water issue preview" />
+                <button type="button" class="btn-link" id="removePhotoBtn">Remove photo</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+              <span id="submitBtnText">Submit Complaint &amp; Alert Team →</span>
+              <span class="spinner" id="submitSpinner" hidden></span>
+            </button>
+
+            <div class="submission-banner" id="submissionBanner" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <aside class="side-panels">
+            <div class="card alert-box">
+              <h3>🚨 Rapid Response &amp; Emergency</h3>
+              <p>
+                If a major main line bursts or water appears contaminated, report immediately with exact
+                landmarks so the JalSathi Team can prioritize triage.
+              </p>
+              <ul class="info-list">
+                <li><strong>Priority Issues:</strong> Main pipe bursts &amp; unsafe tap water</li>
+                <li><strong>Response Mode:</strong> Direct WhatsApp alert to JalSathi Team</li>
+                <li><strong>Follow-up:</strong> Track anytime with your Complaint ID</li>
+              </ul>
+            </div>
+
+            <div class="card tips-box">
+              <h3>🌱 Water Conservation Tips</h3>
+              <ul class="info-list">
+                <li>Fix dripping taps and worn washers promptly.</li>
+                <li>Turn off taps while brushing or lathering.</li>
+                <li>Reuse rinse water from vegetables and fruits for plants.</li>
+                <li>Check overhead tank float valves regularly to prevent overflow.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Complaint -->
+    <section class="section" id="track">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Track Complaint</span>
+          <h2>Check Your Complaint Status</h2>
+          <p>Enter your Complaint ID (for example <code>JS-2026-1042</code>) to view live progress.</p>
+        </div>
+
+        <div class="card track-card">
+          <form class="track-form" id="trackForm">
+            <label for="trackInput" class="sr-only">Complaint ID</label>
+            <input
+              type="text"
+              id="trackInput"
+              placeholder="Enter Complaint ID (e.g., JS-2026-1042)"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Track</button>
+          </form>
+
+          <div id="trackResult" class="track-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Dashboard & Recent Feed -->
+    <section class="section section-alt" id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Team Operations Dashboard</span>
+          <h2>Complaint Overview &amp; Status Management</h2>
+          <p>
+            Search, filter, inspect full reports with photo &amp; problem details, update statuses, or
+            delete entries.
+          </p>
+        </div>
+
+        <div class="dashboard-top">
+          <div class="card chart-card">
+            <h3>Status Breakdown</h3>
+            <p class="muted-sm">Visual distribution of logged complaints across current stages.</p>
+            <div class="bar-chart" id="statusChart"></div>
+          </div>
+
+          <div class="card recent-card">
+            <h3>Recent Community Reports</h3>
+            <p class="muted-sm">Click any ID to load it directly into the tracker.</p>
+            <ul class="recent-list" id="recentFeed"></ul>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="controls-bar">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search by ID, location, problem, or reporter..."
+              aria-label="Search complaints"
+            />
+            <select id="filterCategory" aria-label="Filter by category">
+              <option value="ALL">All Categories</option>
+              <option value="Water leakage">Water leakage</option>
+              <option value="Dirty water supply">Dirty water supply</option>
+              <option value="Water shortage">Water shortage</option>
+              <option value="Damaged public tap">Damaged public tap</option>
+              <option value="Drainage problem">Drainage problem</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="filterStatus" aria-label="Filter by status">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table class="complaints-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Photo</th>
+                  <th>Category</th>
+                  <th>Location &amp; Problem</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="complaintsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Contact -->
+    <section class="section" id="contact">
+      <div class="container faq-contact-grid">
+        <div>
+          <div class="section-header left-align">
+            <span class="eyebrow">FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list" id="faqList">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How fast does the JalSathi Team receive my report?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  As soon as you click submit and validation passes, a pre-filled WhatsApp alert is
+                  prepared immediately with your Complaint ID and all report details.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How can I check updates on a complaint I submitted?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Copy the Complaint ID shown after submission (such as <code>JS-2026-1042</code>), scroll
+                  to the <strong>Track Complaint</strong> section, and enter the ID to view current progress.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Can I attach a photo of a leak or dirty water?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Yes. You can attach an optional image up to 750 KB in the reporting form, preview it
+                  before submitting, and view it together with all complaint details in the dashboard.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card contact-card">
+          <span class="eyebrow">Get In Touch</span>
+          <h2>JalSathi Team</h2>
+          <p>
+            Questions about local water drives, reporting guidelines, or community coordination? Reach out
+            to the JalSathi Team.
+          </p>
+          <div class="contact-details">
+            <div>
+              <strong>Initiative</strong>
+              <span>JalSathi Water Complaint &amp; Monitoring Portal</span>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <span>jalsathi.team@example.org</span>
+            </div>
+            <div>
+              <strong>Coverage</strong>
+              <span>Community Water Supply &amp; Public Standposts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complaint Details Modal -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Complaint Details</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    ↑
+  </button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>JalSathi</strong> — Community Water Problem Reporting &amp; Tracking</p>
+      <p class="footer-sub">Managed by the JalSathi Team</p>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
